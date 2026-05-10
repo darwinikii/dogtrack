@@ -1,0 +1,43 @@
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+*.iconset
+*.pks
+
+# Android
+.gradle/
+local.properties
+*.keystore
+*.jks
+**/app/debug/
+**/app/profile/
+**/app/release/
+
+# iOS/macOS
+*.mode1v3
+*.mode2v3
+*.moved-aside
+*.pbxuser
+*.perspectivev3
+**/.LSOverride
+DerivedData/
+IPHONEOS_DEPLOYMENT_TARGET
+Pods/
+.xcworkspace
+
+# Windows
+ephemeral/
+Generated.cmake
+flutter_export_environment.sh
+CMakeSettings.json
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr

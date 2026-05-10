@@ -1,0 +1,15 @@
+# Build artifacts
+.pio/
+build/
+.vscode/
+sdkconfig
+sdkconfig.old
+*.bin
+*.elf
+*.map
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr

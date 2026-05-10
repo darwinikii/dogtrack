@@ -1,0 +1,2169 @@
+﻿InvenSense Inc. 
+1197 Borregas Ave, Sunnyvale, CA 94089 U.S.A. Document Number: PS-ITG-3200A-00 
+Tel: +1 (408) 988-7339  Fax: +1 (408) 988-8104 Revision: 1.7 
+
+Website: www.invensense.com Release Date: 08/02/2011 
+
+ 
+
+ITG-3200 
+Product Specification 
+
+Revision 1.7
+
+ 
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+
+CONTENTS 
+1 DOCUMENT INFORMATION .............................................................................................................................. 3 
+
+1.1 REVISION HISTORY ............................................................................................................................................. 3 
+1.2 PURPOSE AND SCOPE ........................................................................................................................................... 5 
+1.3 PRODUCT OVERVIEW .......................................................................................................................................... 5 
+1.4 SOFTWARE SOLUTIONS........................................................................................................................................ 5 
+1.5 APPLICATIONS ..................................................................................................................................................... 6 
+
+2 FEATURES ............................................................................................................................................................... 7 
+
+3 ELECTRICAL CHARACTERISTICS .................................................................................................................. 8 
+
+3.1 SENSOR SPECIFICATIONS ..................................................................................................................................... 8 
+3.2 ELECTRICAL SPECIFICATIONS .............................................................................................................................. 9 
+3.3 ELECTRICAL SPECIFICATIONS, CONTINUED ........................................................................................................10 
+3.4 ELECTRICAL SPECIFICATIONS, CONTINUED ........................................................................................................11 
+
+2
+3.5 I C TIMING CHARACTERIZATION........................................................................................................................12 
+3.6 ABSOLUTE MAXIMUM RATINGS .........................................................................................................................13 
+
+4 APPLICATIONS INFORMATION ......................................................................................................................14 
+
+4.1 PIN OUT AND SIGNAL DESCRIPTION ...................................................................................................................14 
+4.2 TYPICAL OPERATING CIRCUIT ............................................................................................................................15 
+4.3 BILL OF MATERIALS FOR EXTERNAL COMPONENTS ...........................................................................................15 
+4.4 RECOMMENDED POWER-ON PROCEDURE ...........................................................................................................16 
+
+5 FUNCTIONAL OVERVIEW .................................................................................................................................17 
+
+5.1 BLOCK DIAGRAM ...............................................................................................................................................17 
+5.2 OVERVIEW .........................................................................................................................................................17 
+5.3 THREE-AXIS MEMS GYROSCOPE WITH 16-BIT ADCS AND SIGNAL CONDITIONING ..........................................17 
+
+2
+5.4 I C SERIAL COMMUNICATIONS INTERFACE ........................................................................................................18 
+5.5 CLOCKING ..........................................................................................................................................................18 
+5.6 SENSOR DATA REGISTERS ..................................................................................................................................18 
+5.7 INTERRUPTS .......................................................................................................................................................18 
+5.8 DIGITAL-OUTPUT TEMPERATURE SENSOR .........................................................................................................18 
+5.9 BIAS AND LDO ...................................................................................................................................................18 
+5.10 CHARGE PUMP ...................................................................................................................................................18 
+
+6 DIGITAL INTERFACE .........................................................................................................................................19 
+2
+
+6.1 I C SERIAL INTERFACE .......................................................................................................................................19 
+
+7 ASSEMBLY .............................................................................................................................................................23 
+
+7.1 ORIENTATION .....................................................................................................................................................23 
+7.2 PACKAGE DIMENSIONS .......................................................................................................................................24 
+7.3 PCB DESIGN GUIDELINES: .................................................................................................................................25 
+7.4 ASSEMBLY PRECAUTIONS ..................................................................................................................................26 
+7.5 PACKAGE MARKING SPECIFICATION ..................................................................................................................29 
+7.6 TAPE & REEL SPECIFICATION .............................................................................................................................30 
+7.7 LABEL ................................................................................................................................................................31 
+7.8 PACKAGING ........................................................................................................................................................32 
+
+8 RELIABILITY ........................................................................................................................................................33 
+
+8.1 QUALIFICATION TEST POLICY ............................................................................................................................33 
+8.2 QUALIFICATION TEST PLAN ...............................................................................................................................33 
+
+9 ENVIRONMENTAL COMPLIANCE ..................................................................................................................34 
+
+            2 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+1 Document Information 
+
+1.1 Revision History 
+
+Revision 
+Date Revision Description 
+
+10/23/09 1.0 Initial Release 
+
+10/28/09 1.1 Edits for readability 
+
+ Changed full-scale range and sensitivity scale factor (Sections 2, 3.1, 5.3, and 
+8.3)  
+
+ Changed sensitivity scale factor variation over temperature (Section 3.1) 
+ Changed total RMS noise spec (Section 3.1) 
+ Added range for temperature sensor (Section 3.1) 
+ Updated VDD Power-Supply Ramp Rate specification (Sections 3.2 and 4.4) 
+ Added VLOGIC Voltage Range condition (Section 3.2) 
+ Added VLOGIC Reference Voltage Ramp Rate specification (Sections 3.2 and 
+
+4.4) 
+ Updated Start-Up Time for Register Read/Write specification (Section 3.2) 
+ Updated Input logic levels for AD0 and CLKIN (Section 3.2) 
+
+2
+ Updated Level IOL specifications for the I C interface (Section 3.3) 
+ Updated Frequency Variation Over Temperature specification for internal clock 
+
+source (Section 3.4) 
+2
+
+ Updated VLOGIC conditions for I C Characterization (Section 3.5) 
+ Updated ESD specification (Section 3.6) 
+ Added termination requirements for CLKIN if unused (Section 4.1) 
+ Added recommended power-on procedure diagram (Section 4.4)  
+ Changed DLPF_CFG setting 7 to reserved (Section 8.3) 
+ Changed Reflow Specification description (Section 9.12) 
+
+02/12/2010 1.2  Removed errata specifications 
+
+ Updated temperature sensor linearity spec (Section 3.1) 
+ Updated VDD Power-Supply Ramp Rate timing figure (Sections 3.2 and 4.4) 
+ Updated VLOGIC Reference Voltage timing figure (Section 4.4) 
+ Added default values to registers (all of Section 8) 
+ Updated FS_SEL description (Section 8.3) 
+ Updated package outline drawing and dimensions (Section 9.2) 
+ Updated Reliability (Section 10.1 and 10.2) 
+
+03/05/2010 1.3  Removed Environmental Compliance (Section 11) 
+
+03/30/2010 1.4  Removed confidentiality mark 
+
+07/27/2010 1.5  Changed Clock Frequency Initial Tolerance for CLKSEL=0, 25°C (Section 3.4) 
+
+ Created separate document for Register Map and Register Descriptions 
+ Added section describing InvenSense software solutions (Section 1.4) 
+ Added specification for CLKOUT Digital Output (Section 3.2) 
+ Updated specifications for CI  (Sections 3.2-3.3) 
+ Updated specifications for Cb (Section 3.5) 
+ Updated Digital Input values and pins 
+ Clarified TVLG-VDD value (Section 4.4) 
+
+2
+ Documented inoperable I C bus when VDD is low and interface pins are low 
+
+impedance (Section 5.4) 
+ Modified Assembly Rules, packaging images and Moisture Sensitivity Level 
+
+06/06/2011 1.6 
+(MSL) label (Section 7) 
+
+            3 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+ Modified diagram for clarify (Section 7.3) 
+ Updated Reliability Testing Policy (Section 8) 
+ Added Environment Compliance Section (Section 9)  
+
+08/02/2011 1.7  Removed Temperature Sensor Initial Accuracy of “TBD” (Section 3.1) 
+
+ 
+  
+
+            4 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+1.2 Purpose and Scope 
+This document is a preliminary product specification, providing a description, specifications, and design 
+
+TM
+related information for the ITG-3200 .  Electrical characteristics are based upon simulation results and 
+limited characterization data of advanced samples only.  Specifications are subject to change without notice.  
+Final specifications will be updated based upon characterization of final silicon. 
+ 
+
+1.3 Product Overview 
+The ITG-3200 is the world’s first single-chip, digital-output, 3-axis MEMS gyro IC optimized for gaming, 3D 
+mice, and 3D remote control applications.  The part features enhanced bias and sensitivity temperature 
+stability, reducing the need for user calibration.  Low frequency noise is lower than previous generation 
+devices, simplifying application development and making for more-responsive remote controls. 
+
+The ITG-3200 features three 16-bit analog-to-digital converters (ADCs) for digitizing the gyro outputs, a user-
+2
+
+selectable internal low-pass filter bandwidth, and a Fast-Mode I C (400kHz) interface.  Additional features 
+include an embedded temperature sensor and a 2% accurate internal oscillator.  This breakthrough in 
+gyroscope technology provides a dramatic 67% package size reduction, delivers a 50% power reduction, 
+and has inherent cost advantages compared to competing multi-chip gyro solutions. 
+
+By leveraging its patented and volume-proven Nasiri-Fabrication platform, which integrates MEMS wafers 
+with companion CMOS electronics through wafer-level bonding, InvenSense has driven the ITG-3200 
+package size down to a revolutionary footprint of 4x4x0.9mm (QFN), while providing the highest 
+performance, lowest noise, and the lowest cost semiconductor packaging required for handheld consumer 
+electronic devices.  The part features a robust 10,000g shock tolerance, as required by portable consumer 
+equipment.   
+
+For power supply flexibility, the ITG-3200 has a separate VLOGIC reference pin, in addition to its analog 
+2
+
+supply pin, VDD, which sets the logic levels of its I C interface.  The VLOGIC voltage may be anywhere from 
+1.71V min to VDD max.   
+
+ 
+
+1.4 Software Solutions 
+This section describes the MotionApps™ software solutions included with the InvenSense MPU™ 
+(MotionProcessing Unit™) and IMU (Inertial Measurement Unit) product families. Please note that the 
+products within the IDG, IXZ, and ITG families do not include these software solutions. 
+
+The MotionApps Platform is a complete software solution that in combination with the InvenSense IMU and 
+MPU MotionProcessor™ families delivers robust, well-calibrated 6-axis and/or 9-axis sensor fusion data 
+using its field proven and proprietary MotionFusion™ engine. Solution packages are available for 
+smartphones and tablets as well as for embedded microcontroller-based devices. 
+
+The MotionApps Platform provides a turn-key solution for developers and accelerates time-to-market. It 
+consists of complex 6/9-axis sensor fusion algorithms, robust multi-sensor calibration, a proven software 
+architecture for Android and other leading operating systems, and a flexible power management scheme. 
+
+The MotionApps Platform is integrated within the middleware of the target OS (the sensor framework), and 
+also provides a kernel device driver to interface with the physical device. This directly benefits application 
+developers by providing a cohesive set of APIs and a well-defined sensor data path in the user-space.  
+
+ 
+
+  
+
+            5 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+The table below describes the MotionApps software solutions included with the InvenSense MPU and IMU 
+product families.  
+ 
+
+InvenSense MotionProcessor Devices and Included MotionApps Software  
+
+ Included Software  
+Embedded 
+
+Embedded MotionApps 
+Feature MotionApps MotionApps Notes 
+
+MotionApps Lite 
+Lite 
+
+MPU-3050™ 
+Part Number IMU-3000™  
+
+MPU-6050™ 
+
+Mobile Mobile 
+8/16/32-bit 8/16/32-bit 
+
+Processor Type Application Application  
+Microcontroller Microcontroller 
+
+Processor Processor 
+
+TV remotes, TV remotes, 
+Smartphones, health/fitness, Smartphones, health/fitness, 
+
+Applications  
+tablets toys, other tablets toys, other 
+
+embedded embedded 
+
+< 2% Application Processor 
+ 
+
+6-Axis MotionFusion Yes Yes load using on-chip Digital 
+Motion Processor (DMP). 
+Reduces processing 
+
+9-Axis MotionFusion Yes No requirements for embedded 
+applications  
+
+No-Motion calibration and 
+Gyro Bias Calibration Yes Yes 
+
+temperature calibration 
+rd rd
+
+3  Party Compass  Cal Integrates 3  party compass 
+Yes No 
+
+API libraries 
+
+Gyro-Assisted Compass Quick compass calibration 
+Yes No 
+
+Calibration (Fast Heading) using gyroscope 
+
+Magnetic Anomaly Uses gyro heading data 
+Rejection  Yes No when magnetic anomaly is 
+(Improved Heading) detected 
+
+ 
+
+The table below lists recommended documentation for the MotionApps software solutions. 
+
+Software Documentation 
+
+Platform MotionApps and MotionApps Lite Embedded MotionApps and 
+Embedded MotionApps Lite 
+
+Software  Installation Guide for Linux and Android  Embedded MotionApps Platform 
+
+Documentation MotionApps Platform, v1.9 or later User Guide, v3.0 or later 
+
+ MPL Functional Specifications  Embedded MPL Functional 
+Specifications 
+
+ 
+ 
+For more information about the InvenSense MotionApps Platform, please visit the Developer’s Corner or 
+consult your local InvenSense Sales Representative. 
+ 
+
+1.5 Applications 
+ Motion-enabled game controllers 
+ Motion-based portable gaming 
+ Motion-based 3D mice and 3D remote controls 
+  “No Touch” UI 
+ Health and sports monitoring 
+
+            6 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+
+2 Features  
+
+The ITG-3200 triple-axis MEMS gyroscope includes a wide range of features: 
+
+ Digital-output X-, Y-, and Z-Axis angular rate sensors (gyros) on one integrated circuit with a 
+sensitivity of 14.375  LSBs per °/sec and a full-scale range of ±2000°/sec 
+
+ Three  integrated 16-bit ADCs provide simultaneous sampling of gyros while requiring no external 
+multiplexer 
+
+ Enhanced bias and sensitivity temperature stability reduces the need for user calibration 
+ Low frequency noise lower than previous generation devices, simplifying application development 
+
+and making for more-responsive motion processing 
+ Digitally-programmable low-pass filter  
+ Low 6.5mA operating current consumption for long battery life 
+ Wide VDD supply voltage range of 2.1V to 3.6V 
+
+2
+ Flexible VLOGIC reference voltage allows for I C interface voltages from 1.71V to VDD 
+ Standby current: 5µA 
+ Smallest and thinnest package for portable devices (4x4x0.9mm QFN) 
+ No high pass filter needed 
+ Turn on time: 50ms 
+ Digital-output temperature sensor  
+ Factory calibrated scale factor 
+ 10,000 g shock tolerant  
+
+2
+ Fast Mode I C (400kHz) serial interface 
+ On-chip timing generator clock frequency is accurate to +/-2% over full temperature range 
+ Optional external clock inputs of 32.768kHz or 19.2MHz to synchronize with system clock 
+ MEMS structure hermetically sealed and bonded at wafer level 
+ RoHS and Green compliant 
+
+ 
+
+            7 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+
+3 Electrical Characteristics  
+
+3.1 Sensor Specifications 
+Typical Operating Circuit of Section 4.2, VDD = 2.5V, VLOGIC = 1.71V to VDD, TA=25°C.  
+
+Parameter Conditions Min Typical Max Unit Note 
+
+GYRO SENSITIVITY       
+Full-Scale Range FS_SEL=3  ±2000  º/s 4 
+Gyro ADC Word Length   16  Bits 3 
+Sensitivity Scale Factor FS_SEL=3  14.375  LSB/(º/s) 3 
+Sensitivity Scale Factor Tolerance 25°C -6  +6 % 1 
+Sensitivity Scale Factor Variation Over   ±10  % 2 
+Temperature 
+Nonlinearity Best fit straight line; 25°C  0.2  % 6 
+Cross-Axis Sensitivity   2  % 6 
+
+GYRO ZERO-RATE OUTPUT (ZRO)       
+Initial ZRO Tolerance   ±40  º/s 1 
+ZRO Variation Over Temperature -40°C to +85°C  ±40  º/s 2 
+Power-Supply Sensitivity (1-10Hz) Sine wave, 100mVpp; VDD=2.2V  0.2  º/s 5 
+Power-Supply Sensitivity (10 - 250Hz) Sine wave, 100mVpp; VDD=2.2V  0.2  º/s 5 
+Power-Supply Sensitivity (250Hz - Sine wave, 100mVpp; VDD=2.2V  4  º/s 5 
+100kHz) 
+Linear Acceleration Sensitivity Static  0.1  º/s/g 6 
+
+GYRO NOISE PERFORMANCE FS_SEL=3      
+Total RMS noise 100Hz LPF (DLPFCFG=2)  0.38  º/s-rms 1 
+
+Rate Noise Spectral Density At 10Hz  0.03  º/s/√Hz 2 
+
+GYRO MECHANICAL FREQUENCIES       
+X-Axis  30 33 36 kHz 1 
+Y-Axis  27 30 33 kHz 1 
+Z-Axis  24 27 30 kHz 1 
+Frequency Separation Between any two axes 1.7   kHz 1 
+
+GYRO START-UP TIME DLPFCFG=0      
+ZRO Settling to ±1º/s of Final  50  ms 6 
+
+TEMPERATURE SENSOR       
+Range   -30 to  ºC 2 
+
++85 
+Sensitivity   280  LSB/ºC 2 
+
+o
+Temperature Offset 35 C  -13,200  LSB 1 
+Linearity Best fit straight line (-30°C to  ±1  °C 2, 5 
+
++85°C) 
+
+TEMPERATURE RANGE       
+Specified Temperature Range -40 85 ºC 
+
+ 
+Notes: 
+
+1. Tested in production 
+2. Based on characterization of 30 pieces over temperature on evaluation board or in socket 
+3. Based on design, through modeling and simulation across PVT 
+4. Typical. Randomly selected part measured at room temperature on evaluation board or in socket 
+5. Based on characterization of 5 pieces over temperature 
+6. Tested on 5 parts at room temperature 
+
+ 
+ 
+  
+
+            8 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+3.2 Electrical Specifications 
+Typical Operating Circuit of Section 4.2, VDD = 2.5V, VLOGIC = 1.71V to VDD, TA=25°C.  
+
+Parameters Conditions Min Typical Max Units Notes 
+
+VDD POWER SUPPLY    
+    
+
+Operating Voltage Range   2.1  3.6 V 2 
+Power-Supply Ramp Rate Monotonic ramp.  Ramp 0  5 ms 2 
+
+rate is 10% to 90% of the 
+final value (see Figure in 
+Section 4.4) 
+
+Normal Operating Current  6.5  mA 1 
+ 
+
+Sleep Mode Current  5  µA 5 
+ 
+
+VLOGIC REFERENCE  
+VOLTAGE      
+Voltage Range VLOGIC must be ≤VDD at 1.71  VDD V  
+
+all times 
+VLOGIC Ramp Rate Monotonic ramp. Ramp rate   1 ms 6 
+
+is 10% to 90% of the final 
+value (see Figure in Section 
+4.4) 
+
+Normal Operating Current 100 µA  
+   
+
+START-UP TIME FOR   
+20 ms 5 
+
+REGISTER  READ/WRITE  
+2
+
+I C ADDRESS AD0 = 0  1101000   6 
+ AD0 = 1  1101001   6 
+
+ DIGITAL INPUTS  (SDA,  
+SCL, AD0, CLKIN)      
+VIH, High Level Input Voltage 0.7*VLOGIC V 5 
+
+   
+VIL, Low Level Input Voltage   0.3*VLOGIC V 5 
+
+  
+CI, Input Capacitance   < 5 pF 7 
+
+  
+DIGITAL OUTPUT (INT)    
+
+    
+VOH, High Level Output 2 
+
+OPEN=0, Rload=1MΩ 0.9*VLOGIC V 
+Voltage   
+VOL, Low Level Output Voltage OPEN=0, Rload=1MΩ 0.1*VLOGIC V 2 
+
+  
+VOL.INT1, INT Low-Level Output OPEN=1, 0.3mA sink 
+
+0.1 V 2 
+Voltage current   
+Output Leakage Current OPEN=1 100 nA 4 
+
+  
+tINT, INT Pulse Width LATCH_INT_EN=0 50 µs 4 
+
+  
+DIGITAL OUTPUT (CLKOUT)   
+VOH, High Level Output RLOAD=1MΩ 0.9*VDD  V 2 
+Voltage      
+
+ 
+VOL1, LOW-Level Output RLOAD=1MΩ  0.1*VDD V 2 
+Voltage   
+
+ 
+
+Notes: 
+1. Tested in production 
+2. Based on characterization of 30 pieces over temperature on evaluation board or in socket 
+4. Typical. Randomly selected part measured at room temperature on evaluation board or in socket 
+5. Based on characterization of 5 pieces over temperature 
+6. Guaranteed by design 
+
+  
+
+            9 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+3.3 Electrical Specifications, continued 
+Typical Operating Circuit of Section 4.2, VDD = 2.5V, VLOGIC = 1.71V to VDD, TA=25°C.  
+
+Parameters Conditions Typical Units Notes 
+2
+
+I C I/O (SCL, SDA)   
+   
+
+VIL, LOW-Level Input Voltage   -0.5 to 0.3*VLOGIC V 2 
+0.7*VLOGIC to VLOGIC + 
+
+VIH, HIGH-Level Input Voltage   V 2 
+0.5V 
+
+Vhys, Hysteresis   0.1*VLOGIC  V 2 
+VOL1, LOW-Level Output Voltage 3mA sink current 0 to 0.4 V 2 
+IOL, LOW-Level Output Current VOL = 0.4V 3 mA 2 
+
+VOL = 0.6V 6 mA 2 
+Output Leakage Current 100 nA 4 
+
+ 
+tof, Output Fall Time from VIHmax to 
+
+ C
+V b bus cap. in pF 20+0.1Cb to 250 ns 2 
+
+ILmax 
+CI, Capacitance for Each I/O pin   < 10 pF 5 
+
+Notes: 
+2. Based on characterization of 5 pieces over temperature. 
+4. Typical. Randomly selected part measured at room temperature on evaluation board or in socket 
+5. Guaranteed by design 
+
+  
+
+            10 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+3.4 Electrical Specifications, continued 
+Typical Operating Circuit of Section 4.2, VDD = 2.5V, VLOGIC = 1.71V to VDD, TA=25°C.  
+
+Parameters Conditions Min Typical Max Units Notes 
+
+INTERNAL CLOCK SOURCE CLKSEL=0, 1, 2, or 3      
+Sample Rate, Fast DLPFCFG=0  8  kHz 4 
+
+SAMPLERATEDIV = 0 
+
+Sample Rate, Slow DLPFCFG=1,2,3,4,5, or 6  1  kHz 4 
+SAMPLERATEDIV = 0 
+
+Clock Frequency Initial Tolerance   CLKSEL=0, 25°C -5  +5 % 1 
+  CLKSEL=1,2,3; 25°C -1  +1 % 1 
+Frequency Variation over Temperature CLKSEL=0  -15 to  % 2 
+
++10 
+  CLKSEL=1,2,3  +/-1  % 2 
+PLL Settling Time CLKSEL=1,2,3  1  ms 3 
+
+EXTERNAL 32.768kHz CLOCK CLKSEL=4      
+External Clock Frequency    32.768  kHz 3 
+External Clock Jitter Cycle-to-cycle rms  1 to 2  µs 3 
+Sample Rate, Fast DLPFCFG=0  8.192  kHz 3 
+
+SAMPLERATEDIV = 0 
+
+Sample Rate, Slow DLPFCFG=1,2,3,4,5, or 6  1.024  kHz 3 
+SAMPLERATEDIV = 0 
+
+PLL Settling Time    1  ms 3 
+
+EXTERNAL 19.2MHz CLOCK CLKSEL=5      
+External Clock Frequency    19.2  MHz 3 
+Sample Rate, Fast DLPFCFG=0  8  kHz 3 
+
+SAMPLERATEDIV = 0 
+
+Sample Rate, Slow DLPFCFG=1,2,3,4,5, or 6  1  kHz 3 
+SAMPLERATEDIV = 0 
+
+PLL Settling Time    1  ms 3 
+
+Charge Pump Clock Frequency       
+st
+
+Frequency 1  Stage,  25°C  8.5  MHz 5 
+nd
+
+ 2  Stage, 25°C  68  MHz 5 
+ Over temperature  +/-15  % 5 
+
+ 
+Notes: 
+
+1. Tested in production 
+2. Based on characterization of 30 pieces over temperature on evaluation board or in socket 
+3. Based on design, through modeling and simulation across PVT 
+4. Typical. Randomly selected part measured at room temperature on evaluation board or in socket 
+5. Based on characterization of 5 pieces over temperature. 
+
+  
+
+            11 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+2
+
+3.5 I C Timing Characterization 
+Typical Operating Circuit of Section 4.2, VDD = 2.5V, VLOGIC = 1.8V±5%, 2.5V±5%, 3.0V±5%, or 3.3V±5%, 
+TA=25°C.  
+
+Parameters Conditions Min Typical Max Units Notes 
+2 2
+
+I C TIMING I C FAST-MODE      
+
+fSCL, SCL Clock Frequency  0  400 kHz 1 
+
+tHD.STA, (Repeated) START Condition Hold  0.6   us 1 
+Time 
+
+tLOW, SCL Low Period  1.3   us 1 
+
+tHIGH, SCL High Period  0.6   us 1 
+
+tSU.STA, Repeated START Condition Setup  0.6   us 1 
+Time 
+
+tHD.DAT, SDA Data Hold Time  0   us 1 
+
+tSU.DAT, SDA Data Setup Time  100   ns 1 
+
+tr, SDA and SCL Rise Time Cb bus cap. from 10 to 20+0.1Cb  300 ns 1 
+400pF 
+
+tf, SDA and SCL Fall Time Cb bus cap. from 10 to 20+0.1Cb  300 ns 1 
+400pF 
+
+tSU.STO, STOP Condition Setup Time  0.6   us 1 
+
+tBUF, Bus Free Time Between STOP and  1.3   us 1 
+START Condition 
+
+Cb, Capacitive Load for each Bus Line   < 400  pF 2 
+
+tVD.DAT, Data Valid Time    0.9 us 1 
+
+tVD.ACK, Data Valid Acknowledge Time    0.9 us 1 
+
+ 
+Notes: 
+
+1. Based on characterization of 5 pieces over temperature on evaluation board or in socket 
+2. Guaranteed by design 
+
+ 
+
+ 
+
+2
+I C Bus Timing Diagram 
+
+            12 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+
+3.6 Absolute Maximum Ratings 
+
+Stresses above those listed as “Absolute Maximum Ratings” may cause permanent damage to the device. 
+These are stress ratings only and functional operation of the device at these conditions is not implied.  
+Exposure to the absolute maximum ratings conditions for extended periods may affect device reliability.  
+
+Absolute Maximum Ratings 
+
+Parameter Rating 
+
+Supply Voltage, VDD -0.5V to +6V 
+
+VLOGIC Input Voltage Level -0.5V to VDD + 0.5V 
+
+REGOUT -0.5V to 2V 
+
+Input Voltage Level (CLKIN, AD0) -0.5V to VDD + 0.5V 
+
+SCL, SDA, INT -0.5V to VLOGIC + 0.5V 
+
+CPOUT (2.1V ≤ VDD ≤ 3.6V ) -0.5V to 30V 
+
+Acceleration (Any Axis, unpowered) 10,000g for 0.3ms 
+
+Operating Temperature Range -40°C to +105°C 
+
+Storage Temperature Range -40°C to +125°C 
+Electrostatic Discharge (ESD) 1.5kV (HBM); 200V 
+Protection (MM) 
+
+            13 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+
+4 Applications Information 
+
+4.1 Pin Out and Signal Description    
+
+Number Pin Pin Description 
+
+1 CLKIN Optional external reference clock input.  Connect to GND if unused. 
+
+8 VLOGIC Digital IO supply voltage.  VLOGIC must be ≤ VDD at all times.   
+2
+
+9 AD0 I C Slave Address LSB 
+
+10 REGOUT Regulator filter capacitor connection 
+
+12 INT Interrupt digital output (totem pole or open-drain) 
+
+13 VDD Power supply voltage 
+
+18 GND Power supply ground 
+
+11 RESV-G Reserved - Connect to ground. 
+
+6, 7, 19, 21, 22 RESV Reserved. Do not connect.  
+
+20 CPOUT Charge pump capacitor connection 
+2
+
+23 SCL I C serial clock 
+2
+
+24 SDA I C serial data 
+
+2, 3, 4, 5, 14, 15, 16, 17 NC Not internally connected. May be used for PCB trace routing. 
+
+ 
+
+Top View
+
+24 23 22 21 20 19
+
+CLKIN 1 18 GND
+
++Z
+NC 2 17 NC
+
++Y
+NC 3 16 NC ITG-
+
+ITG-3200 3200
+NC 4 15 NC
+
+NC 5 14 NC
++X
+
+RESV 6 13 VDD
+
+7 8 9 10 11 12
+
+QFN Package Orientation of Axes of Sensitivity 
+24-pin, 4mm x 4mm x 0.9mm and Polarity of Rotation
+
+ 
+
+ 
+  
+
+            14 of 34      
+
+RESV INT
+
+CPOUT RESV-G
+
+RESV REGOUT
+
+RESV AD0
+
+SCL VLOGIC
+
+SDA RESV
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+4.2 Typical Operating Circuit  
+
+GND
+
+C1
+2.2nF
+
+24 23 22 21 20 19
+
+CLKIN 1 18
+
+2 17
+GND
+
+3 16
+ITG-3200
+
+4 15
+VDD
+
+5 14
+
+6 13
+
+7 8 9 10 11 12 C2 
+0.1µF
+
+VLOGIC
+
+GND
+GND
+
+C4 C3 
+10nF 0.1µF
+
+GND GND
+
+Typical Operating Circuit
+ 
+
+4.3 Bill of Materials for External Components 
+
+Component Label Specification Quantity 
+
+Charge Pump Capacitor  C1 Ceramic, X7R, 2.2nF ±10%, 50V 1 
+
+VDD Bypass Capacitor C2 Ceramic, X7R, 0.1µF ±10%, 4V 1 
+
+Regulator Filter Capacitor  C3 Ceramic, X7R, 0.1µF ±10%, 2V 1 
+
+VLOGIC Bypass Capacitor C4 Ceramic, X7R, 10nF ±10%, 4V 1 
+
+ 
+  
+
+            15 of 34      
+
+INT
+
+SCL AD0
+
+SDA
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+4.4 Recommended Power-On Procedure 
+ 
+
+Power-Up Sequencing
+
+1.  TVDDR is VDD rise time: Time for VDD to 
+rise from 10% to 90% of its final value
+
+TVDDR
+
+90% 2. TVDDR is ≤5msec
+
+3.  TVLGR is VLOGIC rise time: Time for 
+VLOGIC to rise from 10% to 90% of its 
+
+10%
+VDD final value 
+
+TVLGR 4. TVLGR is ≤1msec
+90% 5.  TVLG-VDD is the delay from the start of 
+
+VDD ramp to the start of VLOGIC rise
+
+VLOGIC 10% 6. TVLG-VDD is ≥0; VLOGIC amplitude must 
+always be ≤VDD amplitude
+
+7.  VDD and VLOGIC must be monotonic 
+TVLG - VDD ramps
+
+ 
+
+            16 of 34      
+
+All Voltages at 0V
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+
+5 Functional Overview 
+
+5.1 Block Diagram 
+ 
+
+Optional
+
+1 ITG-3200
+CLKIN CLOCK Clock
+
+Interrupt 
+Status 12
+
+Signal 
+X Gyro ADC Register Interrupt INT
+
+Conditioning
+
+Config 9
+AD0
+
+Register 2
+Signal I C Serial 23
+
+Y Gyro ADC SCL
+Conditioning Interface
+
+24
+Sensor SDA
+
+Register
+
+Signal 
+Z Gyro ADC
+
+Conditioning
+FIFO
+
+Temp 
+ADC
+
+Sensor Factory Cal
+
+Charge 
+Bias & LDO
+
+Pump
+
+20 13 8 18 10
+
+CPOUT VDD VLOGIC GND REGOUT
+
+ 
+
+5.2 Overview 
+The ITG-3200 consists of the following key blocks and functions: 
+
+ Three-axis MEMS rate gyroscope sensors with individual 16-bit ADCs and signal conditioning 
+2
+
+ I C serial communications interface 
+ Clocking 
+ Sensor Data Registers 
+ Interrupts 
+ Digital-Output Temperature Sensor  
+ Bias and LDO 
+ Charge Pump 
+
+ 
+
+5.3 Three-Axis MEMS Gyroscope with 16-bit ADCs and Signal Conditioning 
+The ITG-3200 consists of three independent vibratory MEMS gyroscopes, which detect rotational rate about 
+the X (roll), Y (pitch), and Z (yaw) axes.  When the gyros are rotated about any of the sense axes, the 
+Coriolis Effect causes a deflection that is detected by a capacitive pickoff. The resulting signal is amplified, 
+demodulated, and filtered to produce a voltage that is proportional to the angular rate.  This voltage is 
+digitized using individual on-chip 16-bit Analog-to-Digital Converters (ADCs) to sample each axis. 
+ 
+The full-scale range of the gyro sensors is preset to ±2000 degrees per second (°/s).  The ADC output rate is 
+programmable up to a maximum of 8,000 samples per second down to 3.9 samples per second, and user-
+selectable low-pass filters enable a wide range of cut-off frequencies. 
+  
+
+            17 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+2
+
+5.4 I C Serial Communications Interface 
+2
+
+The ITG-3200 communicates to a system processor using the I C serial interface, and the device always 
+acts as a slave when communicating to the system processor.  The logic level for communications to the 
+
+2
+master is set by the voltage on the VLOGIC pin.  The LSB of the of the I C slave address is set by pin 9 
+(AD0).   
+ 
+
+2
+Note: When VDD is low, the I C interface pins become low impedance and thus can load the serial bus. This 
+is a concern if other devices are active on the bus during this time.  
+ 
+
+5.5 Clocking 
+The ITG-3200 has a flexible clocking scheme, allowing for a variety of internal or external clock sources for 
+the internal synchronous circuitry.  This synchronous circuitry includes the signal conditioning, ADCs, and 
+various control circuits and registers.  An on-chip PLL provides flexibility in the allowable inputs for 
+generating this clock. 
+
+ 
+Allowable internal sources for generating the internal clock are: 
+ An internal relaxation oscillator (less accurate) 
+ Any of the X, Y, or Z gyros’ MEMS oscillators (with an accuracy of ±2% over temperature) 
+
+ 
+Allowable external clocking sources are:  
+ 32.768kHz square wave  
+ 19.2MHz square wave 
+
+ 
+Which source to select for generating the internal synchronous clock depends on the availability of external 
+sources and the requirements for clock accuracy.  There are also start-up conditions to consider.  When the 
+ITG-3200 first starts up, the device operates off of its internal clock until programmed to operate from another 
+source.  This allows the user, for example, to wait for the MEMS oscillators to stabilize before they are 
+selected as the clock source. 
+
+5.6 Sensor Data Registers  
+The sensor data registers contain the latest gyro and temperature data.  They are read-only registers, and 
+are accessed via the Serial Interface.  Data from these registers may be read at any time, however, the 
+interrupt function may be used to determine when new data is available.   
+   
+
+5.7 Interrupts 
+Interrupt functionality is configured via the Interrupt Configuration register.  Items that are configurable 
+include the INT pin configuration, the interrupt latching and clearing method, and triggers for the interrupt.  
+Items that can trigger an interrupt are (1) Clock generator locked to new reference oscillator (used when 
+switching clock sources); and (2) new data is available to be read from the Data registers.  The interrupt 
+status can be read from the Interrupt Status register. 
+
+5.8 Digital-Output Temperature Sensor 
+An on-chip temperature sensor and ADC are used to measure the ITG-3200 die temperature.  The readings 
+from the ADC can be read from the Sensor Data registers. 
+
+5.9 Bias and LDO 
+The bias and LDO sections take in an unregulated VDD supply from 2.1V to 3.6V and generate the internal 
+supply and the references voltages and currents required by the ITG-3200.  The LDO output is bypassed by 
+a capacitor at REGOUT.  Additionally, the part has a VLOGIC reference voltage which sets the logic levels 
+
+2
+for its I C interface.   
+
+5.10 Charge Pump 
+An on-board charge pump generates the high voltage (25V) required to drive the MEMS oscillators.  Its 
+output is bypassed by a capacitor at CPOUT. 
+ 
+  
+
+            18 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+
+6 Digital Interface 
+2
+
+6.1 I C Serial Interface 
+2
+
+The internal registers and memory of the ITG-3200 can be accessed using I C at up to 400kHz.  
+ 
+Serial Interface  
+
+Pin Number Pin Name Pin Description 
+
+8 VLOGIC Digital IO supply voltage.  VLOGIC must be ≤ VDD at all times.   
+2
+
+9 AD0 I C Slave Address LSB 
+2
+
+23 SCL I C serial clock 
+2
+
+24 SDA I C serial data 
+ 
+
+2
+6.1.1 I C Interface 
+2
+I C is a two wire interface comprised of the signals serial data (SDA) and serial clock (SCL). In general, the 
+
+2
+lines are open-drain and bi-directional. In a generalized I C interface implementation, attached devices can 
+be a master or a slave. The master device puts the slave address on the bus, and the slave device with the 
+matching address acknowledges the master.  
+ 
+The ITG-3200 always operates as a slave device when communicating to the system processor, which thus 
+acts as the master.  SDA and SCL lines typically need pull-up resistors to VDD. The maximum bus speed is 
+400kHz.  
+ 
+The slave address of the ITG-3200 devices is b110100X which is 7 bits long. The LSB bit of the 7 bit address 
+
+2
+is determined by the logic level on pin 9. This allows two ITG-3200 devices to be connected to the same I C 
+bus.  When used in this configuration, the address of the one of the devices should be b1101000 (pin 9 is 
+
+2
+logic low) and the address of the other should be b1101001 (pin 9 is logic high). The I C address is stored in 
+register 0 (WHO_AM_I register). 
+ 
+ 
+2
+I C Communications Protocol 
+START (S) and STOP (P) Conditions 
+
+2
+Communication on the I C bus starts when the master puts the START condition (S) on the bus, which is 
+defined as a HIGH-to-LOW transition of the SDA line while SCL line is HIGH (see figure below).  The bus is 
+considered to be busy until the master puts a STOP condition (P) on the bus, which is defined as a LOW to 
+HIGH transition on the SDA line while SCL is HIGH (see figure below). 
+
+Additionally, the bus remains busy if a repeated START (Sr) is generated instead of a STOP condition.  
+
+SDA
+
+SCL
+S P
+
+START condition STOP condition
+ 
+
+ 
+START and STOP Conditions 
+
+  
+
+            19 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+Data Format / Acknowledge 
+2
+I C data bytes are defined to be 8 bits long.  There is no restriction to the number of bytes transmitted per 
+data transfer.  Each byte transferred must be followed by an acknowledge (ACK) signal.  The clock for the 
+acknowledge signal is generated by the master, while the receiver generates the actual acknowledge signal 
+by pulling down SDA and holding it low during the HIGH portion of the acknowledge clock pulse.   
+
+If a slave is busy and cannot transmit or receive another byte of data until some other task has been 
+performed, it can hold SCL LOW, thus forcing the master into a wait state.  Normal data transfer resumes 
+when the slave is ready, and releases the clock line (see figure below). 
+
+DATA OUTPUT BY 
+TRANSMITTER (SDA)
+
+not acknowledge
+
+DATA OUTPUT BY 
+RECEIVER (SDA)
+
+acknowledge
+
+SCL FROM 
+1 2 8 9
+
+MASTER
+
+clock pulse for 
+START acknowledgement
+
+condition
+ 
+
+2
+Acknowledge on the I C Bus 
+
+ 
+Communications 
+After beginning communications with the START condition (S), the master sends a 7-bit slave address 
+
+th
+followed by an 8  bit, the read/write bit. The read/write bit indicates whether the master is receiving data from 
+or is writing to the slave device. Then, the master releases the SDA line and waits for the acknowledge 
+signal (ACK) from the slave device.  Each byte transferred must be followed by an acknowledge bit.  To 
+acknowledge, the slave device pulls the SDA line LOW and keeps it LOW for the high period of the SCL line.  
+Data transmission is always terminated by the master with a STOP condition (P), thus freeing the 
+communications line.  However, the master can generate a repeated START condition (Sr), and address 
+another slave without first generating a STOP condition (P).  A LOW to HIGH transition on the SDA line while 
+SCL is HIGH defines the stop condition. All SDA changes should take place when SCL is low, with the 
+exception of start and stop conditions. 
+ 
+
+SDA
+
+SCL 1 – 7 8 9 1 – 7 8 9 1 – 7 8 9
+
+S P
+
+START ADDRESS R/W ACK DATA ACK DATA ACK STOP 
+condition condition  
+
+2
+Complete I C Data Transfer 
+
+ 
+ 
+  
+
+            20 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+To write the internal ITG-3200 device registers, the master transmits the start condition (S), followed by the 
+2 th
+I C address and the write bit (0). At the 9  clock cycle (when the clock is high), the ITG-3200 device 
+acknowledges the transfer. Then the master puts the register address (RA) on the bus. After the ITG-3200 
+acknowledges the reception of the register address, the master puts the register data onto the bus.  This is 
+followed by the ACK signal, and data transfer may be concluded by the stop condition (P). To write multiple 
+bytes after the last ACK signal, the master can continue outputting data rather than transmitting a stop 
+signal. In this case, the ITG-3200 device automatically increments the register address and loads the data to 
+the appropriate register. The following figures show single and two-byte write sequences.   
+ 
+Single-Byte Write Sequence 
+
+ 
+Master S AD+W  RA  DATA  P  
+Slave   ACK  ACK  ACK   
+
+ 
+ 
+Burst Write Sequence 
+
+ 
+Master S AD+W  RA  DATA  DATA  P 
+
+ 
+Slave   ACK  ACK  ACK  ACK   
+
+To read the internal ITG-3200 device registers, the master first transmits the start condition (S), followed by 
+2 th
+
+the I C address and the write bit (0).  At the 9  clock cycle (when clock is high), the ITG acknowledges the 
+transfer. The master then writes the register address that is going to be read. Upon receiving the ACK signal 
+from the ITG-3200, the master transmits a start signal followed by the slave address and read bit. As a 
+result, the ITG-3200 sends an ACK signal and the data. The communication ends with a not acknowledge 
+(NACK) signal and a stop bit from master. The NACK condition is defined such that the SDA line remains 
+
+th
+high at the 9  clock cycle. To read multiple bytes of data, the master can output an acknowledge signal 
+(ACK) instead of a not acknowledge (NACK) signal.  In this case, the ITG-3200 automatically increments the 
+register address and outputs data from the appropriate register.  The following figures show single and two-
+byte read sequences. 
+
+ 
+Single-Byte Read Sequence 
+
+ 
+Master S AD+W  RA  S AD+R   NACK P  
+Slave   ACK  ACK   ACK DATA    
+
+ 
+Burst  Read Sequence 
+
+ 
+Master S AD+W  RA  S AD+R   ACK  NACK P 
+
+ 
+Slave   ACK  ACK   ACK DATA  DATA    
+
+  
+
+            21 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+2
+I C Terms 
+
+Signal Description 
+
+S Start Condition: SDA goes from high to low while SCL is high 
+2
+
+AD Slave I C address 
+
+W Write bit (0) 
+
+R Read bit (1) 
+th
+
+ACK Acknowledge: SDA line is low while the SCL line is high at the 9  clock cycle 
+th
+
+NACK Not-Acknowledge: SDA line stays high at the 9  clock cycle 
+
+RA ITG-3200 internal register address 
+
+DATA Transmit or received data 
+
+P Stop condition: SDA going from low to high while SCL is high 
+
+ 
+  
+
+            22 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+
+7 Assembly 
+
+This section provides general guidelines for assembling InvenSense Micro Electro-Mechanical Systems 
+(MEMS) gyros packaged in Quad Flat No leads package (QFN) surface mount integrated circuits.  
+
+ 
+
+7.1 Orientation 
+
+The diagram below shows the orientation of the axes of sensitivity and the polarity of rotation. Note the pin 1 
+identifier (•) in the figure. 
+ 
+ 
+
++Z
+
+ITG-3200
+
++Y +X
+
+Orientation of Axes of Sensitivity and Polarity of Rotation
+ 
+
+ 
+  
+
+            23 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+7.2 Package Dimensions 
+ 
+ PIN 1 IDENTIFIER IS A LASER I
+
+MARKED FEATURE ON TOP
+ c S1 PIN 1 IDENTIFIER
+
+24 19
+ 
+1 18 19 24
+ I
+
+ 18 1 S1
+ 
+
+C 0.16
+ f
+
+ b
+E E2
+
+ 
+ e
+
+ 
+ 13 6
+
+ 6
+13 L1 (12x) 12 7
+
+ 
+7 12
+
+ D A1
+D2
+
+A L(12x)
+ 
+ 
+ 
+
+On 4 corner lead dim.
+SYMBOLS       DIMENSIONS IN MILLIMETERS
+
+MIN NOM MAX
+
+A 0.85 0.90 0.95
+A1 0.00 0.02 0.05
+
+S
+b 0.18 0.25 0.30 S
+c --- 0.20 REF. ---
+D 3.90 4.00 4.10 R
+
+D2 2.95 3.00 3.05
+E 3.90 4.00 4.10
+E2 2.75 2.80 2.85
+e --- 0.50 ---
+
+f  (e-b) 0.20 0.25 0.32
+L 0.30 0.35 0.40
+L1 0.35 0.40 0.45
+I 0.20 0.25 0.30
+R 0.05 --- 0.10
+s 0.05 --- 0.15
+
+S1 0.15 0.20 0.25  
+ 
+
+            24 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+
+7.3 PCB Design Guidelines: 
+The Pad Diagram using a JEDEC type extension with solder rising on the outer edge is shown below. The 
+Pad Dimensions Table shows pad sizing (mean dimensions) recommended for the MPU-30X0 product. 
+
+ 
+JEDEC type extension with solder rising on outer edge 
+
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+PCB Lay-out Diagram 
+
+SYMBOLS       DIMENSIONS IN MILLIMETERS NOM 
+  Nominal Package I/O Pad Dimensions 
+
+e Pad Pitch 0.50 
+b  Pad Width 0.25 
+L Pad Length 0.35 
+L1 Pad Length 0.40 
+D Package Width  4.00 
+E Package Length 4.00 
+
+D2 Exposed Pad Width  3.00 
+E2 Exposed Pad Length 2.80 
+
+I/O Land Design Dimensions (Guidelines ) 
+D3 I/O Pad Extent Width  4.80 
+E3 I/O Pad Extent Length 4.80 
+c Land Width 0.35 
+
+Tout Outward Extension 0.40 
+Tin Inward Extension 0.05 
+L2 Land Length 0.80 
+
+L3 Land Length 0.85 
+
+PCB Dimensions Table (for PCB Lay-out Diagram) 
+
+            25 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+7.4 Assembly Precautions  
+
+7.4.1 Gyroscope Surface Mount Guidelines 
+InvenSense MEMS Gyros sense rate of rotation. In addition, gyroscopes sense mechanical stress coming 
+from the printed circuit board (PCB). This PCB stress can be minimized by adhering to certain design rules: 
+
+When using MEMS gyroscope components in plastic packages, PCB mounting and assembly can cause 
+package stress. This package stress in turn can affect the output offset and its value over a wide range of 
+temperatures. This stress is caused by the mismatch between the Coefficient of Linear Thermal Expansion 
+(CTE) of the package material and the PCB. Care must be taken to avoid package stress due to mounting. 
+
+Traces connected to pads should be as symmetric as possible. Maximizing symmetry and balance for pad 
+connection will help component self alignment and will lead to better control of solder paste reduction after 
+reflow.  
+
+Any material used in the surface mount assembly process of the MEMS gyroscope should be free of 
+restricted RoHS elements or compounds. Pb-free solders should be used for assembly.   
+
+7.4.2 Exposed Die Pad Precautions 
+The ITG-3200 has very low active and standby current consumption. The exposed die pad is not required for 
+heat sinking, and should not be soldered to the PCB. Failure to adhere to this rule can induce performance 
+changes due to package thermo-mechanical stress. There is no electrical connection between the pad and 
+the CMOS. 
+
+7.4.3 Trace Routing  
+Routing traces or vias under the gyro package such that they run under the exposed die pad is prohibited. 
+Routed active signals may harmonically couple with the gyro MEMS devices, compromising gyro response. 
+These devices are designed with the drive frequencies as follows: X = 33±3kHz, Y = 30±3kHz, and 
+Z=27±3kHz. To avoid harmonic coupling don’t route active signals in non-shielded signal planes directly 
+below, or above the gyro package. Note: For best performance, design a ground plane under the e-pad to 
+reduce PCB signal noise from the board on which the gyro device is mounted. If the gyro device is stacked 
+under an adjacent PCB board, design a ground plane directly above the gyro device to shield active signals 
+from the adjacent PCB board.  
+
+7.4.4 Component Placement 
+Do not place large insertion components such as keyboard or similar buttons, connectors, or shielding boxes 
+at a distance of less than 6 mm from the MEMS gyro. Maintain generally accepted industry design practices 
+for component placement near the ITG-3200 to prevent noise coupling and thermo-mechanical stress. 
+
+7.4.5 PCB Mounting and Cross-Axis Sensitivity 
+Orientation errors of the gyroscope mounted to the printed circuit board can cause cross-axis sensitivity in 
+which one gyro responds to rotation about another axis. For example, the X-axis gyroscope may respond to 
+rotation about the Y or Z axes. The orientation mounting errors are illustrated in the figure below. 
+
+            26 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+
+Z
+
+Φ
+
+Y
+    M
+M P
+
+P U
+U -3
+
+- 0
+3 0
+0 0
+50
+
+Θ X
+
+Package Gyro Axes (           ) Relative to PCB Axes (           ) with Orientation Errors (Θ and Φ)
+ 
+
+The table below shows the cross-axis sensitivity of the gyroscope for a given orientation error.  
+ 
+
+Cross-Axis Sensitivity vs. Orientation Error 
+
+Orientation Error Cross-Axis Sensitivity 
+ (θ or Φ) (sinθ or sinΦ) 
+
+0º 0% 
+
+0.5º 0.87% 
+
+1º 1.75% 
+
+ 
+The specification for cross-axis sensitivity in Section Error! Reference source not found. includes the effect 
+f the die orientation error with respect to the package. 
+
+7.4.6 MEMS Handling Instructions 
+
+MEMS (Micro Electro-Mechanical Systems) are a time-proven, robust technology used in hundreds of 
+millions of consumer, automotive and industrial products. MEMS devices consist of microscopic moving 
+mechanical structures. They differ from conventional IC products, even though they can be found in similar 
+packages. Therefore, MEMS devices require different handling precautions than conventional ICs prior to 
+mounting onto printed circuit boards (PCBs). 
+
+The ITG-3200 gyroscope has been qualified to a shock tolerance of 10,000g. InvenSense packages its 
+gyroscopes as it deems proper for protection against normal handling and shipping. It recommends the 
+following handling precautions to prevent potential damage. 
+ 
+ Do not drop individually packaged gyroscopes, or trays of gyroscopes onto hard surfaces. Components 
+
+placed in trays could be subject to g-forces in excess of 10,000g if dropped.  
+
+ Printed circuit boards that incorporate mounted gyroscopes should not be separated by manually 
+snapping apart. This could also create g-forces in excess of 10,000g. 
+
+7.4.7 ESD Considerations 
+Establish and use ESD-safe handling precautions when unpacking and handling ESD-sensitive devices.  
+ Store ESD sensitive devices in ESD safe containers until ready for use. The Tape-and-Reel moisture-
+
+sealed bag is an ESD approved barrier. The best practice is to keep the units in the original moisture 
+sealed bags until ready for assembly. 
+
+ Restrict all device handling to ESD protected work areas that measure less than 200V static charge. 
+Ensure that all workstations and personnel are properly grounded to prevent ESD. 
+
+            27 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+7.4.8 Reflow Specification  
+
+Qualification Reflow: The ITG-3200 gyroscope was qualified in accordance with IPC/JEDEC J-STD-020D.01. 
+This standard classifies proper packaging, storage and handling in order to avoid subsequent thermal and 
+mechanical damage during the solder reflow attachment phase of assembly. The classification specifies a 
+sequence consisting of a bake cycle, a moisture soak cycle in a temperature humidity oven, followed by 
+three solder reflow cycles and functional testing for qualification. All temperatures refer to the topside of the 
+QFN package, as measured on the package body surface. The peak solder reflow classification temperature 
+requirement is (260 +5/-0°C) for lead-free soldering of components measuring less than 1.6 mm in thickness.   
+
+Production Reflow: Check the recommendations of your solder manufacturer.  For optimum results, 
+production solder reflow processes should reduce exposure to high temperatures, and use lower ramp-up 
+and ramp-down rates than those used in the component qualification profile shown for reference below.  
+
+Production reflow should never exceed the maximum constraints listed in the table and shown in the figure 
+below. These constraints were used for the qualification profile, and represent the maximum tolerable ratings 
+for the device. 
+
+Maximum Temperature IR / Convection Solder Reflow Curve Used for Qualification 
+
+ 
+ 
+Temperature Set Points for IR / Convection Reflow Corresponding to Figure Above 
+
+CONSTRAINTS 
+Step Setting 
+
+Temp (°C) Time (sec) Rate (°C/sec) 
+
+A Troom 25   
+
+B TSmin 150   
+
+C TSmax 200 60 < tBC < 120  
+
+D TLiquidus 217  r(TLiquidus-TPmax) < 3 
+
+E TPmin  [255°C, 260°C] 255  r(TLiquidus-TPmax) < 3 
+
+F TPmax  [ 260°C, 265°C] 260 tAF < 480 r(TLiquidus-TPmax) < 3 
+
+G TPmin   [255°C, 260°C] 255 10< tEG < 30 r(TPmax-TLiquidus) < 4 
+
+H TLiquidus 217 60 < tDH < 120  
+
+I Troom 25   
+
+Note:  For users TPmax must not exceed the classification temperature (260°C).  
+          For suppliers TPmax must equal or exceed the classification temperature. 
+
+  
+
+            28 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+7.4.9 Storage Specifications 
+
+The storage specification of the ITG-3200 gyroscope conforms to IPC/JEDEC J-STD-020D.01 Moisture 
+Sensitivity Level (MSL) 3. 
+ 
+
+Calculated shelf-life in moisture-sealed bag 12 months -- Storage conditions: <40°C and <90% RH 
+
+After opening moisture-sealed bag 168 hours -- Storage conditions: ambient ≤30°C at 60%RH 
+
+ 
+
+7.5 Package Marking Specification 
+
+TOP VIEW
+
+InvenSense
+ITG-3200
+
+Lot traceability code X X X X X X-X X
+X X Y Y W W   X
+
+Foundry code Rev Code
+
+Package Vendor Code Y Y = Year Code
+W W = Work Week
+
+ 
+
+Package Marking Specification 
+
+            29 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+7.6 Tape & Reel Specification 
+
+ 
+
+Tape Dimensions 
+
+ 
+Reel Outline Drawing 
+
+ 
+Reel Dimensions and Package Size 
+
+REEL (mm) 
+PKG 
+SIZE L V W Z 
+
+4x4 330 100 13.2 2.2 
+
+            30 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+
+User Direction of 
+Package Orientation Feed 
+
+Cover Tape 
+(Anti-Static) 
+
+Label Carrier Tape 
+Pin 1 (Anti-Static) 
+
+Terminal Tape 
+
+Reel 
+ 
+
+Tape and Reel Specification 
+ 
+Reel Specifications 
+Quantity Per Reel 5,000 
+
+Reels per Box 1 
+
+Boxes Per Carton (max) 3 full pizza boxes packed in the center of the 
+carton, buffered by two empty pizza boxes (front 
+and back). 
+
+Pcs/Carton (max) 15,000 
+
+7.7 Label 
+
+Location of Label 
+ 
+
+            31 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+7.8 Packaging 
+
+ESD Anti-static Label 
+
+Moisture-Sensitivity 
+Caution Label 
+
+Tape & Reel  
+Barcode Label 
+
+Moisture Barrier Bag 
+With Labels 
+
+ 
+Moisture-Sensitive Caution Label 
+
+Reel in Box Box with Tape & Reel Label 
+
+ 
+
+            32 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+
+8 Reliability  
+
+8.1 Qualification Test Policy  
+
+Before InvenSense products are released for production, they complete a series of qualification tests. The 
+Qualification Test Plan for the ITG-3200 followed the JEDEC JESD47G.01 Standard, “Stress-Test-Driven 
+Qualification of Integrated Circuits.” The individual tests are described below.  
+
+8.2 Qualification Test Plan 
+
+Accelerated Life Tests 
+
+TEST Method/Condition Lot Sample Acc / 
+ Quantity / Lot Reject 
+
+Criteria 
+
+High Temperature JEDEC JESD22-A108C, Dynamic,  3 77 (0/1) 
+Operating Life (HTOL/LFR) 3.63V biased,  Tj>125°C   
+
+[read-points 168, 500, 1000 hours] 
+
+Highly Accelerated Stress JEDEC JESD22-A118 3 77 (0/1) 
+(1)
+
+Test   (HAST) Condition A, 130°C, 85%RH, 33.3 psia., 
+ unbiased, [read-point 96 hours] 
+High Temperature Storage JEDEC JESD22-A103C, Cond. A, 125°C,  3 77 (0/1) 
+Life (HTS) Non-Biased Bake  
+
+[read-points 168, 500, 1000 hours] 
+
+Device Component Level Tests 
+
+TEST Method/Condition Lot Sample Acc / 
+ Quantity / Lot Reject 
+
+Criteria 
+
+ESD-HBM JEDEC JESD22-A114F, (1.5KV) 1 3 (0/1) 
+
+ESD-MM JEDEC JESD22-A115-A, (200V) 1 3 (0/1) 
+
+Latch Up JEDEC JESD78B Class II (2), 125°C;  1 6 (0/1) 
+Level B ±60mA 
+
+Mechanical Shock JEDEC JESD22-B104C,  3 30 (0/1) 
+Mil-Std-883H, method 2002.5,    
+Cond. E, 10,000g’s, 0.2ms,   
+±X, Y, Z – 6 directions, 5 times/direction  
+
+Vibration JEDEC JESD22-B103B, Variable Frequency 3 5 (0/1) 
+(random), Cond. B, 5-500Hz, 
+X, Y, Z – 4 times/direction  
+
+(1)
+Temperature Cycling (TC)  JEDEC JESD22-A104D Condition N, 3 77 (0/1) 
+
+[-40°C to +85°C],  Soak Mode 2 [5’], 100 cycles 
+
+Board Level Tests 
+
+TEST Method/Condition Lot Sample Acc / 
+ Quantity / Lot Reject 
+
+Criteria 
+
+Board Mechanical Shock JEDEC JESD22-B104C, 1 5 (0/1) 
+ Mil-Std-883H, method 2002.5,    
+
+Cond. E, 10000g’s, 0.2ms,   
++-X, Y, Z – 6 directions, 5 times/direction  
+
+Board  JEDEC JESD22-A104D Condition N,  1 40 (0/1) 
+(1)
+
+Temperature Cycling (TC)  [ -40°C to +85°C], Soak Mode 2 [5’], 100 cycles  
+
+(1) Tests are preceded by MSL3 Preconditioning in accordance with JEDEC JESD22-A113F  
+
+            33 of 34      
+
+
+
+ Document Number: PS-ITG-3200A-00 
+
+ITG-3200 Product Specification Revision: 1.7 
+Release Date: 08/02/2011 
+
+ 
+9 Environmental Compliance 
+
+The ITG-3200 is RoHS and Green Compliant. 
+
+The ITG-3200 is in full environmental compliance as evidenced in report HS-ITG-3200A, Materials 
+Declaration Data Sheet. 
+
+ 
+
+Environmental Declaration Disclaimer: 
+InvenSense believes this environmental information to be correct but cannot guarantee accuracy or completeness. Conformity 
+documents for the above component constitutes are on file. InvenSense subcontracts manufacturing and the information contained 
+herein is based on data received from vendors and suppliers, which has not been validated by InvenSense. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+This information furnished by InvenSense is believed to be accurate and reliable. However, no responsibility is assumed by InvenSense 
+for its use, or for any infringements of patents or other rights of third parties that may result from its use. Specifications are subject to 
+change without notice. InvenSense reserves the right to make changes to this product, including its circuits and software, in order to 
+improve its design and/or performance, without prior notice. InvenSense makes no warranties, neither expressed nor implied, regarding 
+the information and specifications contained in this document. InvenSense assumes no responsibility for any claims or damages arising 
+from information contained in this document, or from the use of products and services detailed therein. This includes, but is not limited 
+to, claims or damages based on the infringement of patents, copyrights, mask work and/or other intellectual property rights.  
+ 
+Certain intellectual property owned by InvenSense and described in this document is patent protected. No license is granted by 
+implication or otherwise under any patent or patent rights of InvenSense. This publication supersedes and replaces all information 
+previously supplied. Trademarks that are registered trademarks are the property of their respective companies. InvenSense sensors 
+should not be used or sold in the development, storage, production or utilization of any conventional or mass-destructive weapons or for 
+any other weapons or life threatening applications, as well as in any other life critical applications such as medical equipment, 
+transportation, aerospace and nuclear instruments, undersea equipment, power plant equipment, disaster prevention and crime 
+prevention equipment.  
+ 
+
+InvenSense® is a registered trademark of InvenSense, Inc. ITG™,  ITG-3200™,  MotionApps™, MPU™, MotionProcessing Unit™, 
+MotionProcessor™, MotionProcessing™, MotionFusion™, MPU-3050™, MPU-6050™, IMU-3000™  are trademarks of InvenSense, 
+Inc. 
+ 
+
+ 
+©2011 InvenSense, Inc. All rights reserved.  
+
+            34 of 34
