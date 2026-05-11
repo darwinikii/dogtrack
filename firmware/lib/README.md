@@ -13,7 +13,7 @@ The heart of the long-range communication link.
 Handles communication with the mobile application.
 - **Stack**: NimBLE (low memory overhead).
 - **GATT Service**: Custom service for bidirectional packet transfer.
-- **Mapping**: Directly maps `packet_descriptor_t` to BLE notifications for zero-copy performance.
+- **Mapping**: Maps LoRa packet fields into BLE notifications using a 5-byte header (Type, Seq, Flags, RSSI) for efficiency.
 
 ### 3. `dog_state_service` (Collar Only)
 Classifies dog behavior in real-time.

@@ -3,7 +3,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "installCommand": "if [ ! -d \"flutter\" ]; then git clone https://github.com/flutter/flutter.git -b stable --depth 1; else cd flutter && git pull && cd ..; fi && ./flutter/bin/flutter config --enable-web && ./flutter/bin/flutter doctor",
-  "buildCommand": "./flutter/bin/flutter build web --pwa-strategy none --release",
+  "buildCommand": "./flutter/bin/flutter build web --release",
   "outputDirectory": "build/web",
   "headers": [
     {

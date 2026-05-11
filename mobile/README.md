@@ -1,6 +1,6 @@
-# Av Takip (Dog Tracker UI)
+# Dogtrack Mobile
 
-A Flutter-based mobile application designed for real-time dog tracking. This app acts as a handheld interface, communicating with an ESP32-based gateway over Bluetooth Low Energy (BLE). The gateway, in turn, receives long-range tracking data from dog collars via LoRa.
+A Flutter-based mobile application designed for real-time dog tracking. This app acts as a handheld interface, communicating with the **Dogtrack Terminal** (ESP32-C6) over Bluetooth Low Energy (BLE). The terminal, in turn, receives long-range tracking data from **Dogtrack Collars** via LoRa.
 
 ## 🚀 Key Features
 
@@ -29,7 +29,7 @@ The project follows a controller-service pattern with `Provider` for state manag
 
 ## 📡 Communication Protocol (BLE)
 
-The application communicates with the ESP32 gateway using a custom binary protocol.
+The application communicates with the Dogtrack Terminal using a custom binary protocol.
 
 ### BLE Configuration
 -   **Service UUID:** `d0612ace-0000-1000-8000-00805f9b34fb`
@@ -79,7 +79,7 @@ To test without a device, use `BluetoothController.connectToMockDevice()`. This 
 
 ### Terminology
 -   **Ferma (Pointing):** A specific dog state where it stands still upon finding prey.
--   **RTT (Round Trip Time):** Measures latency between the app and the ESP32 gateway.
+-   **RTT (Round Trip Time):** Measures latency between the app and the ESP32-C6 terminal.
 -   **VBat:** Battery voltage, typically ranging from 3.3V (empty) to 4.2V (full).
 
 ## 🧪 Testing

@@ -11,7 +11,7 @@ The ecosystem consists of three interconnected layers:
 1.  **Collar (Mobile Node)**:
     *   **Core**: ESP32-S3.
     *   **Sensors**: u-blox NEO-M8 (GPS), ADXL345 (Accel), ITG3205 (Gyro), HMC5883L (Mag).
-    *   **Logic**: Madgwick AHRS sensor fusion and a temporal behavior state machine.
+    *   **Logic**: Sensor fusion and a temporal behavior state machine.
     *   **Comm**: LoRa (433MHz) via E220-400T30D.
 2.  **Terminal (Gateway Node)**:
     *   **Core**: ESP32-C6.
@@ -36,50 +36,18 @@ dogtrack/
 │   └── test/           # Protocol and widget tests
 └── hardware/           # Hardware design and documentation
     └── datasheet-txt/  # Extracted technical data for components
+    └── datasheet-pdf/  # Datasheets for components
+    └── pins-img/       # Pinout images for SoCs
+    └── cad/            # CAD files
 ```
 
 ---
 
-## 📡 Communication Protocol
+## 📡 Communication Protocols
 
-Dogtrack uses a unified binary protocol (`Magic: 0xCA`) designed for air-time efficiency and zero-copy BLE mapping.
+Dogtrack uses a unified binary protocol designed for air-time efficiency and zero-copy BLE mapping.
 
-### Packet Types
-- **0x10 (GpsFull)**: High-precision location and motion data.
-- **0x20 (MotionState)**: Behavior classification (Stopped, Walking, Running, Pointing).
-- **0x21 (ImuEvent)**: Critical alerts like "Tilted" or "Inverted".
-- **0x40 (RfStatus)**: Link quality metrics (RSSI, SNR, Retries).
-
-### Reliability Layer
-- **Priority Queuing**: Supports 5 priority levels (`IMMEDIATE` to `LOW`).
-- **Immediate ACKs**: Critical packets use a fast-path ACK mechanism.
-- **Packet Merging**: Multiple status updates can be merged into a single LoRa frame.
-
----
-
-## 🛠️ Getting Started
-
-### Prerequisites
-- **Firmware**: PlatformIO Core + ESP-IDF 5.x.
-- **Mobile**: Flutter SDK (^3.11.0).
-
-### Build & Flash
-
-#### Firmware (PlatformIO)
-```bash
-cd firmware
-# Build and Flash Collar
-pio run -e collar -t upload
-# Build and Flash Terminal
-pio run -e terminal -t upload
-```
-
-#### Mobile (Flutter)
-```bash
-cd mobile
-flutter pub get
-flutter run
-```
+Detailed specifications can be found in [**LORA_PROTOCOL.md**](LORA_PROTOCOL.md) and [**BLE_PROTOCOL.md**](BLE_PROTOCOL.md).
 
 ---
 
@@ -94,6 +62,8 @@ flutter run
 
 ## 📜 Documentation Index
 
+- [**LoRa Communication Protocol**](LORA_PROTOCOL.md): Detailed binary packet structures and RF configuration.
+- [**BLE Communication Protocol**](BLE_PROTOCOL.md): Terminal-to-App bridge format and GATT services.
 - [**Firmware Documentation**](firmware/README.md): Detailed logic flows, service APIs, and build configurations.
 - [**Mobile Documentation**](mobile/README.md): App architecture, BLE services, and simulation mode.
 - [**Hardware Documentation**](hardware/README.md): Pinouts, component selection, and datasheets.
