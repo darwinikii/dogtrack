@@ -17,6 +17,8 @@
 #include "dog_state_service.h"
 #include "rgb_controller.h"
 #include "telemetry_service.h"
+#include "buzzer_service.h"
+#include "battery_service.h"
 
 static const char *TAG = "COLLAR_MAIN";
 
@@ -30,31 +32,32 @@ static gps_service_t gps_svc;
 static dog_state_service_t dog_state_svc;
 static rgb_controller_handle_t led_handle;
 static telemetry_service_t telemetry_svc;
+static battery_service_t battery_svc;
 
 /**
  * @brief Telemetry Job: Sends GPS data to Terminal
  */
-static void telemetry_job_gps(void *ctx) {
+static void telemetry_job_gps(void *ctx)
+{
     telemetry_ctx_t *t_ctx = (telemetry_ctx_t *)ctx;
     gps_data_t gps_data;
 
-    if (gps_service_get_data(t_ctx->gps, &gps_data) == ESP_OK && gps_data.fix_type >= GPS_FIX_2D) {
+    if (gps_service_get_data(t_ctx->gps, &gps_data) == ESP_OK && gps_data.fix_type >= GPS_FIX_2D)
+    {
         packet_descriptor_t pkt = {
             .type = PKT_GPS_FULL,
             .priority = PRI_HIGH,
             .mergeable = true,
-            .payload_len = sizeof(pkt_gps_full_t)
-        };
+            .payload_len = sizeof(pkt_gps_full_t)};
 
         pkt_gps_full_t payload = {
-            .lat = (int32_t)(gps_data.latitude * 1000000),
-            .lon = (int32_t)(gps_data.longitude * 1000000),
-            .alt = (int32_t)gps_data.altitude,
+            .lat = (int32_t)(gps_data.latitude * 10000000),
+            .lon = (int32_t)(gps_data.longitude * 10000000),
+            .alt = (int32_t)(gps_data.altitude * 100),
             .speed = (uint16_t)(gps_data.speed_kmph * 100),
             .heading_deg = (uint16_t)gps_data.course_over_ground,
             .sats = gps_data.satellites_used,
-            .hdop = (uint8_t)(gps_data.hdop * 10)
-        };
+            .hdop = (uint8_t)(gps_data.hdop * 10)};
         memcpy(pkt.payload, &payload, sizeof(payload));
         lora_service_send_packet(t_ctx->lora, &pkt);
 
@@ -65,31 +68,67 @@ static void telemetry_job_gps(void *ctx) {
 /**
  * @brief Telemetry Job: Sends System Status (Uptime, etc.)
  */
-static void telemetry_job_sys_status(void *ctx) {
+static void telemetry_job_sys_status(void *ctx)
+{
     telemetry_ctx_t *t_ctx = (telemetry_ctx_t *)ctx;
-    
+    imu_data_t imu_data;
+    int8_t temp = 25; // fallback
+
+    if (imu_service_get_data(t_ctx->imu, &imu_data) == ESP_OK)
+    {
+        temp = (int8_t)imu_data.temperature;
+    }
+
     packet_descriptor_t pkt = {
         .type = PKT_SYS_STATUS,
         .priority = PRI_NORMAL,
         .mergeable = true,
-        .payload_len = sizeof(pkt_sys_status_t)
-    };
+        .payload_len = sizeof(pkt_sys_status_t)};
 
     pkt_sys_status_t payload = {
         .uptime_s = (uint32_t)(esp_timer_get_time() / 1000000),
-        .temp_c = 25, // Placeholder
-        .reset_reason = (uint8_t)esp_reset_reason()
-    };
+        .temp_c = temp,
+        .reset_reason = (uint8_t)esp_reset_reason()};
     memcpy(pkt.payload, &payload, sizeof(payload));
     lora_service_send_packet(t_ctx->lora, &pkt);
 
-    ESP_LOGI(TAG, "TELEMETRY: System Status data added queue");
+    ESP_LOGI(TAG, "TELEMETRY: System Status data added queue (Temp: %d C)", temp);
+}
+
+/**
+ * @brief Telemetry Job: Sends Battery Status
+ */
+static void telemetry_job_power_status(void *ctx)
+{
+    telemetry_ctx_t *t_ctx = (telemetry_ctx_t *)ctx;
+    uint16_t vbat_mv = 0;
+
+    if (battery_service_read(t_ctx->battery, &vbat_mv) == ESP_OK)
+    {
+        packet_descriptor_t pkt = {
+            .type = PKT_POWER_STATUS,
+            .priority = PRI_NORMAL,
+            .mergeable = true,
+            .payload_len = sizeof(pkt_power_status_t)};
+
+        pkt_power_status_t payload = {
+            .vbat = vbat_mv};
+        memcpy(pkt.payload, &payload, sizeof(payload));
+        lora_service_send_packet(t_ctx->lora, &pkt);
+
+        ESP_LOGI(TAG, "TELEMETRY: Battery Status added to queue (%u mV)", vbat_mv);
+    }
+    else
+    {
+        ESP_LOGE(TAG, "TELEMETRY: Failed to read battery voltage");
+    }
 }
 
 /**
  * @brief Telemetry Job: Sync system time with GPS
  */
-static void telemetry_job_sync_time(void *ctx) {
+static void telemetry_job_sync_time(void *ctx)
+{
     telemetry_ctx_t *t_ctx = (telemetry_ctx_t *)ctx;
     gps_service_sync_system_time(t_ctx->gps);
 
@@ -111,6 +150,31 @@ static void on_dog_state_changed(dog_state_t new_state, void *user_data)
         .mergeable = true};
 
     pkt_motion_state_t payload = {.state = (uint8_t)new_state};
+    memcpy(pkt.payload, &payload, sizeof(payload));
+
+    lora_service_send_packet(&lora_svc, &pkt);
+}
+
+/**
+ * @brief Battery Event Callback
+ * Sends a LoRa packet immediately when a battery alert (low/critical) is triggered.
+ */
+static void on_battery_event(battery_event_t event, uint16_t vbat_mv, void *user_data)
+{
+    power_event_type_t pwr_evt = (event == BATTERY_EVENT_CRITICAL) ? PWR_EVT_CRITICAL : PWR_EVT_LOW;
+
+    ESP_LOGW(TAG, "BATTERY EVENT: %s, Voltage: %u mV",
+             (event == BATTERY_EVENT_CRITICAL) ? "CRITICAL" : "LOW", vbat_mv);
+
+    packet_descriptor_t pkt = {
+        .type = PKT_POWER_EVENT,
+        .priority = PRI_CRITICAL, // High priority for battery alerts
+        .payload_len = sizeof(pkt_power_event_t),
+        .mergeable = false};
+
+    pkt_power_event_t payload = {
+        .event = (uint8_t)pwr_evt,
+        .vbat = vbat_mv};
     memcpy(pkt.payload, &payload, sizeof(payload));
 
     lora_service_send_packet(&lora_svc, &pkt);
@@ -164,16 +228,14 @@ static void on_lora_data(packet_header_t *header, uint8_t *payload, size_t len, 
 
         pkt_pong_t pong_payload = {
             .timestamp = ping_payload.timestamp,
-            .process_ms = (uint8_t)(esp_timer_get_time() - receive_us)
-        };
-        
+            .process_ms = (uint8_t)(esp_timer_get_time() - receive_us)};
+
         packet_descriptor_t pong_packet = {
             .type = PKT_PONG,
             .header_flags = 0 | FLAG_ACK_REQUIRED,
             .priority = PRI_IMMEDIATE,
             .payload_len = sizeof(pong_payload),
-            .mergeable = false
-        };
+            .mergeable = false};
         memcpy(pong_packet.payload, &pong_payload, sizeof(pkt_pong_t));
 
         lora_service_send_packet(&lora_svc, &pong_packet);
@@ -182,7 +244,7 @@ static void on_lora_data(packet_header_t *header, uint8_t *payload, size_t len, 
 
 void app_main(void)
 {
-    #ifdef GPS_BRIDGE_MODE
+#ifdef GPS_BRIDGE_MODE
     esp_log_level_set("*", ESP_LOG_NONE);
 
     if (rgb_controller_init(RGB_LED_PIN, &led_handle) == ESP_OK)
@@ -219,8 +281,14 @@ void app_main(void)
     {
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
-    #endif
+#endif
     ESP_LOGI(TAG, "Starting DogTrack Collar (ESP32-S3)...");
+
+    ESP_LOGI(TAG, "Initializing Buzzer Service...");
+    if (buzzer_service_init(BUZZER_PIN) == ESP_OK)
+    {
+        buzzer_service_play(BUZZER_MELODY_STARTUP);
+    }
 
     esp_err_t ret = nvs_flash_init();
     if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND)
@@ -241,11 +309,12 @@ void app_main(void)
         .scl_pin = I2C_SCL_PIN,
         .i2c_speed_hz = 400000,
         .addresses = {
-            .accelerometer = 0x53,
-            .gyroscope = 0x68,
-            .compass = 0x1E},
+            .accelerometer = 0x68, // MPU6050
+            .gyroscope = 0x68,     // MPU6050
+            .compass = 0x1E},      // HMC5883L/QMC5883 (Auto-detect logic overrides if 0x0D)
         .task_rate_hz = 100,
-        .mag_rate_divider = 7};
+        .mag_rate_divider = 7,
+        .enable_debug_print = true};
 
     bool imu_ready = (imu_service_init(&imu_svc, &imu_cfg) == ESP_OK);
     if (imu_ready)
@@ -289,7 +358,7 @@ void app_main(void)
     bool gps_ready = (gps_service_init(&gps_svc, &gps_cfg) == ESP_OK);
     if (gps_ready)
     {
-        //gps_service_configure(&gps_svc, true);
+        // gps_service_configure(&gps_svc, true);
         ESP_LOGI(TAG, "GPS Service started. Waiting for fix...");
 
         gps_service_wait_for_fix(&gps_svc, 30000);
@@ -326,34 +395,61 @@ void app_main(void)
         ESP_LOGI(TAG, "Dog State Service started.");
     }
 
-    if (imu_ready && lora_ready && gps_ready && dog_state_ready)
+    battery_service_config_t battery_cfg = {
+        .set_pin = CD4027_SET_PIN,
+        .reset_pin = CD4027_RESET_PIN,
+        .read_pin = VOLTAGE_READ_PIN,
+        .divider_ratio = 1.4545f,
+        .use_cd4027_compensation = false,
+        .low_threshold_mv = 3500,
+        .critical_threshold_mv = 3300,
+        .on_event = on_battery_event,
+        .user_data = NULL};
+
+    bool battery_ready = (battery_service_init(&battery_svc, &battery_cfg) == ESP_OK);
+    if (battery_ready)
+    {
+        ESP_LOGI(TAG, "Battery Service started.");
+    }
+
+    if (imu_ready && lora_ready && gps_ready && dog_state_ready && battery_ready)
     {
         rgb_controller_set_color_rgb(led_handle, 0, 255, 0);
         ESP_LOGI(TAG, "System initialization complete.");
 
+        ESP_LOGI(TAG, "Initialized Services: [IMU] [LoRa] [GPS] [Dog State] [Battery]");
         // --- Start Telemetry Service ---
         static telemetry_job_t telemetry_jobs[] = {
-            {"GPS_SEND",    5000,  telemetry_job_gps,        0, false},
-            {"SYS_STATUS",  30000, telemetry_job_sys_status, 0, false},
-            {"TIME_SYNC",   3600000, telemetry_job_sync_time, 0, true}
-        };
+            {"GPS_SEND", 5000, telemetry_job_gps, 0, false},
+            {"SYS_STATUS", 30000, telemetry_job_sys_status, 0, false},
+            {"BATTERY_STATUS", 6000, telemetry_job_power_status, 0, true},
+            {"TIME_SYNC", 3600000, telemetry_job_sync_time, 0, false}};
 
         telemetry_ctx_t tel_ctx = {
             .lora = &lora_svc,
             .gps = &gps_svc,
-            .imu = &imu_svc
-        };
+            .imu = &imu_svc,
+            .battery = &battery_svc};
 
-        telemetry_service_init(&telemetry_svc, &tel_ctx, telemetry_jobs, sizeof(telemetry_jobs)/sizeof(telemetry_job_t));
+        telemetry_service_init(&telemetry_svc, &tel_ctx, telemetry_jobs, sizeof(telemetry_jobs) / sizeof(telemetry_job_t));
     }
     else
     {
         rgb_controller_set_color_rgb(led_handle, 255, 0, 0);
+        ESP_LOGE(TAG, "System initialization FAILED!");
+    ESP_LOGE(TAG, "Service Status -> IMU: %s | LoRa: %s | GPS: %s | Dog State: %s | Battery: %s",
+             imu_ready ? "OK" : "FAIL",
+             lora_ready ? "OK" : "FAIL",
+             gps_ready ? "OK" : "FAIL",
+             dog_state_ready ? "OK" : "FAIL",
+             battery_ready ? "OK" : "FAIL");
     }
 
     imu_data_t imu_data;
     gps_data_t gps_data;
     char gps_info[64];
+
+    static bool gps_fix_melody_played = false;
 
     while (1)
     {
@@ -361,6 +457,12 @@ void app_main(void)
         {
             if (gps_data.fix_type >= GPS_FIX_2D)
             {
+                if (!gps_fix_melody_played)
+                {
+                    gps_fix_melody_played = true;
+                    ESP_LOGI(TAG, "GPS Fix acquired! Playing success melody...");
+                    buzzer_service_play_async(BUZZER_MELODY_GPS_FIX);
+                }
                 snprintf(gps_info, sizeof(gps_info), "FIX:%dD SAT:%02d SPD:%4.1f L:%.5f,%.5f",
                          gps_data.fix_type, gps_data.satellites_used, gps_data.speed_kmph,
                          gps_data.latitude, gps_data.longitude);
@@ -375,22 +477,10 @@ void app_main(void)
             snprintf(gps_info, sizeof(gps_info), "GPS:OFF");
         }
 
-        if (imu_ready && imu_service_get_data(&imu_svc, &imu_data) == ESP_OK)
-        {
-            float a_var = imu_window_get_variance(&imu_svc.accel_window, AXIS_ALL, 15);
-            float g_var = imu_window_get_variance(&imu_svc.gyro_window, AXIS_ALL, 15);
-            float o_var = imu_window_get_variance(&imu_svc.orientation_window, AXIS_ALL, 15);
-
-            float jerk_mean = imu_window_get_mean_mag(&imu_svc.jerk_window, 15);
-
-            ESP_LOGD(TAG, "TELEMETRY | IMU[R:%6.1f P:%6.1f Y:%6.1f O:%6.1f] | VAR[A:%.4f G:%6.1f] | MEAN[JERK:%.4f] | GPS[%s]",
-                     imu_data.roll, imu_data.pitch, imu_data.yaw, a_var, g_var, o_var, jerk_mean, gps_info);
-        }
-        else
-        {
-            ESP_LOGW(TAG, "System Active | GPS[%s] | IMU:WAIT", gps_info);
-        }
-
         vTaskDelay(pdMS_TO_TICKS(1000));
+        uint16_t vbat_mv = 0;
+
+        //battery_service_read(&battery_svc, &vbat_mv);
+        lora_service_print_module_info(&lora_svc);
     }
 }

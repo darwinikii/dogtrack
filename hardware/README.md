@@ -5,13 +5,10 @@ This directory contains hardware-related information, pinouts, and technical dat
 ## 🛠️ Components List (BOM)
 
 ### Collar (ESP32-S3)
-- **MCU**: ESP32-S3-WROOM-1-N16R8.
+- **MCU**: ESP32-S3 Super Mini.
 - **GNSS**: u-blox NEO-M8N (supports GPS, Galileo, GLONASS).
 - **LoRa**: Ebyte E220-400T30D (433MHz, 30dBm).
-- **IMU**: 
-  - Accelerometer: ADXL345.
-  - Gyroscope: ITG3205.
-  - Magnetometer: HMC5883L.
+- **IMU**: HW-290 (MPU9250 9-Axis Gyro/Accel/Mag).
 - **LED**: WS2812B RGB LED.
 - **Power**: 3.7V LiPo with charging circuit.
 
@@ -28,10 +25,12 @@ This directory contains hardware-related information, pinouts, and technical dat
 | Component | Function | GPIO |
 | :--- | :--- | :--- |
 | **LoRa** | TX / RX | 17 / 18 |
-| **LoRa** | AUX / M0 / M1 | 19 / 20 / 21 |
+| **LoRa** | AUX / M0 / M1 | 34 / 33 / 21 |
 | **GPS** | TX / RX | 4 / 5 |
 | **I2C** | SDA / SCL | 1 / 2 |
 | **LED** | Data | 48 |
+| **IMU** | FSYNC / INTA / DRDY | 40 / 41 / 42 |
+| **Buzzer** | Signal | 3 |
 
 ### Terminal (ESP32-C6)
 | Component | Function | GPIO |

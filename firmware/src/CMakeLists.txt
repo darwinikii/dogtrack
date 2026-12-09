@@ -3,6 +3,14 @@
 set(CURRENT_ENV $ENV{PIO_ENV})
 
 if(NOT CURRENT_ENV)
+    if(CMAKE_BINARY_DIR MATCHES "collar")
+        set(CURRENT_ENV "collar")
+    elseif(CMAKE_BINARY_DIR MATCHES "terminal")
+        set(CURRENT_ENV "terminal")
+    endif()
+endif()
+
+if(NOT CURRENT_ENV)
     # If not in env, it might be passed as a define or we can try to infer from project name if it contains it
     # But let's try to use the BOARD_TYPE defines which ARE passed to the compiler.
     # However, CMake logic needs it at configure time.

@@ -6,6 +6,7 @@
 #include "lora_service.h"
 #include "gps_service.h"
 #include "imu_service.h"
+#include "battery_service.h"
 
 /**
  * @brief Telemetry Job Function Signature
@@ -31,7 +32,7 @@ typedef struct {
     lora_service_t *lora;
     gps_service_t *gps;
     imu_service_t *imu;
-    // Add other services here (battery, system info etc.)
+    battery_service_t *battery;
 } telemetry_ctx_t;
 
 /**

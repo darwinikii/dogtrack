@@ -38,7 +38,22 @@ typedef struct
     imu_addresses_t addresses;
     uint32_t task_rate_hz;
     uint32_t mag_rate_divider;
+    bool enable_debug_print; /*!< Enable periodic debug console printing */
 } imu_service_config_t;
+
+typedef struct {
+    int16_t ac1;
+    int16_t ac2;
+    int16_t ac3;
+    uint16_t ac4;
+    uint16_t ac5;
+    uint16_t ac6;
+    int16_t b1;
+    int16_t b2;
+    int16_t mb;
+    int16_t mc;
+    int16_t md;
+} bmp180_calib_t;
 
 typedef struct
 {
@@ -48,6 +63,9 @@ typedef struct
     vector3_t accel;
     vector3_t gyro;
     vector3_t mag;
+    float temperature; /*!< BMP180 temperature in C */
+    float pressure;    /*!< BMP180 pressure in Pa */
+    float altitude;    /*!< BMP180 calculated altitude in meters */
     uint32_t timestamp_ms;
 } imu_data_t;
 
@@ -82,6 +100,14 @@ typedef struct imu_service_t
     TaskHandle_t task_handle;
     SemaphoreHandle_t mutex;
     bool is_running;
+
+    // Added fields for 10DOF components
+    bool is_qmc5883;
+    bool bmp180_ready;
+    bmp180_calib_t bmp180_calib;
+    float last_temp;
+    float last_pressure;
+    float last_altitude;
 } imu_service_t;
 
 esp_err_t imu_service_init(imu_service_t *service, const imu_service_config_t *config);
@@ -93,3 +119,4 @@ vector3_t imu_window_get_average(imu_window_t *window, int count);
 float imu_window_get_variance(imu_window_t *window, imu_axis_t axis, int count);
 float imu_window_get_orientation_variance(imu_window_t *window, int count);
 float imu_window_get_mean_mag(imu_window_t *window, int count);
+esp_err_t imu_service_print_data(imu_service_t *service);
